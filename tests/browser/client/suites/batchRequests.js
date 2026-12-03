@@ -309,6 +309,10 @@ export function batchRequestsTests(mixpanel) {
     });
 
     it(`resumes batching upon opt-in`, async function() {
+      // The final tickAsync(240000) fires every flush interval timer of a running batcher, and each one yields to the
+      // real event loop. That costs about 2.4s in headless Chrome, which is too close to the 2.5s default timeout.
+      this.timeout(10000);
+
       mixpanel.batchtest.track(`pre-opt-out event 1`);
       mixpanel.batchtest.track(`pre-opt-out event 2`);
 
